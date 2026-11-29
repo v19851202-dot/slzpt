@@ -7,7 +7,7 @@
 
 ```html
 <link rel="stylesheet" href="/assets/engage.css">
-<script src="/assets/engage.js?v=20261104-orig" defer></script>
+<script src="/assets/engage.js?v=20261129-a" defer></script>
 <link rel="stylesheet" href="/assets/mobile.css">
 ```
 
