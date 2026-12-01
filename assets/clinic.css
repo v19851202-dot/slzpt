@@ -121,8 +121,9 @@ body.has-chrome { background: var(--c-paper); }
   letter-spacing: .04em;
   justify-content: center;
 }
-.nav-line { border: 1px solid var(--c-on-dark); margin-left: 4px; }
-.nav-line:hover { background: rgba(250, 252, 250, .1); color: var(--c-on-dark) !important; }
+/* 線上預約暫停期間（2026-12-01 起），頁首主行動是「加 LINE」，用鼠尾草實心。 */
+.nav-line { background: var(--c-sage); border: 1px solid var(--c-sage); margin-left: 4px; }
+.nav-line:hover { background: var(--c-sage-hover); color: var(--c-on-dark) !important; }
 .nav-cta { background: var(--c-sage) !important; color: var(--c-on-dark) !important; margin-left: -12px; }
 .nav-cta:hover { background: var(--c-sage-hover) !important; color: var(--c-on-dark) !important; }
 .nav-quick { display: none; }
@@ -307,6 +308,7 @@ body.home .btn-line-dark:hover { background: var(--c-ink); color: var(--c-on-dar
 .svc-price .num { font-family: var(--c-en); font-weight: 700; font-size: 30px; letter-spacing: .01em; line-height: 1.2; }
 .svc-price .unit { font-size: 14px; color: var(--c-ink-2); line-height: 1.6; }
 .svc-item .btn { align-self: flex-start; }
+.svc-item .svc-price:last-child { margin-bottom: 0; }
 .svc-foot { margin-top: 28px; max-width: 52em; color: var(--c-ink-2); font-size: 15px; scroll-margin-top: 100px; }
 .svc-foot p { margin: 0 0 6px; }
 .price-note { color: var(--c-ink-2); font-size: 14px; }
@@ -655,7 +657,6 @@ body.t-page .trap { background: var(--c-surface); border-color: var(--c-line); b
   .site-nav.is-open { display: flex; }
   .site-nav a { min-height: 50px; border-bottom: 1px solid rgba(250, 252, 250, .08); }
   .nav-line, .nav-cta { margin: 12px 0 0; border-bottom: 0; }
-  .nav-line { border: 1px solid var(--c-on-dark); }
   .section-dark { margin-top: 72px; padding: 72px 0 64px; }
   .section { padding-top: 72px; }
 }

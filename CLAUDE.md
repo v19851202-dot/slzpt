@@ -9,7 +9,7 @@
 正式站是「孔哥物理治療師」的診所落地頁，並保留衛教筆記與生活紀錄。
 
 ```
-index.html  about.html  privacy.html  book.html  404.html
+index.html  about.html  privacy.html  404.html  _redirects（/book 暫停用 302）
 notes/                 文章 HTML 與 notes/img/
 assets/                clinic.css、clinic.js、engage.*、mobile.css、scripts/、img/、hero/
 functions/api/         comments.js（留言）、weather.js（已停用）
@@ -19,14 +19,14 @@ _headers  robots.txt  sitemap.xml  llms.txt
 ```
 
 - `assets/clinic.css`、`assets/clinic.js`：全站頁首、頁尾與首頁版面。首頁已改為這組版面，不再走舊的 `home-base.css` 輪播。
-- 2026-12 起的視覺（參考 Tundra Performance 的風格，只借版面節奏，不用對方程式、照片或文案）：鼠尾草 `#6B8672` 主按鈕、赭色 `#B36F29` 小標與窄帶、紙色 `#FAFCFA` 淺底、`#32323C` 深底；按鈕一律藥丸形。中文標題 Noto Sans TC、英文與數字 Space Grotesk、筆記長文 Noto Serif TC。`/about`、`/book`、`/notes/*` 的 `<body>` 加 `t-page` 才套內頁樣式。首頁區塊順序：第一屏、服務（`#services`，內含 `#pricing` 錨點）、進行方式（`#process`）、關於（`#about`）、筆記（`#feed`）、加 LINE（`#line`）。
+- 2026-12 起的視覺（參考 Tundra Performance 的風格，只借版面節奏，不用對方程式、照片或文案）：鼠尾草 `#6B8672` 主按鈕、赭色 `#B36F29` 小標與窄帶、紙色 `#FAFCFA` 淺底、`#32323C` 深底；按鈕一律藥丸形。中文標題 Noto Sans TC、英文與數字 Space Grotesk、筆記長文 Noto Serif TC。`/about`、`/notes/*`（以及恢復後的 `/book`）的 `<body>` 加 `t-page` 才套內頁樣式。首頁區塊順序：第一屏、服務（`#services`，內含 `#pricing` 錨點）、進行方式（`#process`）、關於（`#about`）、筆記（`#feed`）、加 LINE（`#line`）。
 - `assets/scripts/`：檔名含內容 SHA-256 前 12 碼，`_headers` 設 immutable。改檔後重算檔名並更新 HTML 引用；`check-static.py` 會對。
 - 文章分享與留言：在 `notes/*.html` 的 `</head>` 前引入 `engage.css`、`engage.js`、`mobile.css`。留言對到 `<link rel="canonical">`。API 是 `functions/api/comments.js`，資料表 `db/schema.sql`。
 - Cloudflare Pages 繫結：`DB`（正式 D1 `slzpt-comments`、預覽 `slzpt-comments-preview`）、`AI`（Workers AI；沒綁定或判斷失敗時，留言只靠規則過濾並公開）。不存原始 IP，只存當日雜湊。
 - `functions/api/weather.js`：GET 回 410，不再把位置送到第三方。
 - `lib/cms.js` 與 `db/cms.sql` 仍在 repo；`/admin` 與後台 API 已移除。不要自行接回。
 - `_headers`：`script-src` 只允許 `'self'`、`'inline-speculation-rules'` 與 Cloudflare 分析腳本，且不含 `unsafe-inline`、`unsafe-eval`；`script-src-attr` 為 `'none'`。樣式仍保留 `style-src 'unsafe-inline'`。新的可執行程式放外部 JS；JSON-LD 可留在頁內。
-- 線上預約目前關閉。入口只連 `/book`，頁面 `noindex`、不進 `sitemap.xml`，並導向 LINE @emmsc。開關只由 `book.html` 的單一 `data-booking="open|closed"` 決定，開放步驟見 `README.md`。其他頁不得出現 `book.slzpt.com`。
+- 線上預約**暫停**（2026-12-01 孔士硯決定：等治療所官網上線後再放回）。`book.html` 已移除，`_redirects` 以 **302** 把 `/book` 轉到 `/#line`，不要改成 301。全站不得有連到 `/book` 的入口，聯絡只留 LINE @emmsc 與 Instagram @hi_ptkong。恢復與開放步驟見 `README.md`「線上預約開關」。其他頁不得出現 `book.slzpt.com`。
 - 品質閘門：`python3 scripts/check-static.py`（`.claude/check.sh` 同一支）。通過時印出 `PASS`，並附頁數與 `booking switch (open|closed)`。
 
 `robots.txt` 禁止收錄 `/api/`、`/admin/`、`/lib/`。新文章加進 `index.html` 的 `.grid` 最上方，並寫 `data-cat="note"`（專業分享）或 `data-cat="mood"`（心情）；細項規則在 `assets/scripts/index-1-*.js` 的 `CATS`。
@@ -43,7 +43,7 @@ _headers  robots.txt  sitemap.xml  llms.txt
 - 個人品牌是「孔哥物理治療師」（2026-11-26 起）。本名「孔士硯」留在關於頁、結構化資料（Person `name`）與專業資歷，不要拿來當全站招牌。舊品牌名「阿硯物理治療師」可留在 Person `alternateName`（搜尋延續）與留言保留字。現用暱稱「孔哥」可出現在頁面稱呼，並與「孔哥物理治療師」、「阿硯」、「阿硯物理治療師」、本名一併列為留言保留字，避免他人冒充。
 - 治療所名稱是「仁士居家物理治療所」（JSON-LD 為 `MedicalClinic`）。到府主要寫桃園龜山、林口；不要自行擴大服務地區。
 - 三項主力服務，名稱保持一致：徒手與運動治療、居家復健、高齡長輩與特殊體適能。
-- 治療所所有療程皆為每節 50 分鐘，到府也是一節 50 分鐘。首頁服務區（`#services`）與費用區（`#pricing`）不標示療程分鐘數。預約頁 `book.html` 可以標 50 分鐘。林口、龜山區內到府一次 2,500 元、區內車馬費已含，已寫在首頁與預約頁；區外依距離加收車馬費，預約時告知，不寫車馬費金額。
+- 治療所所有療程皆為每節 50 分鐘，到府也是一節 50 分鐘。首頁服務區（`#services`）與費用區（`#pricing`）不標示療程分鐘數。預約頁 `book.html`（恢復後）可以標 50 分鐘。林口、龜山區內到府一次 2,500 元、區內車馬費已含，已寫在首頁；區外依距離加收車馬費，預約時告知，不寫車馬費金額。
 - 語氣保持自然、真誠的台灣物理治療師口吻。不放虛構評價、星等，也不寫誇大療效。衛教附得出處；有爭議就寫還不確定。內容是衛教參考，不能取代當面評估；警訊導向先就醫。
 - 不改既有文章路徑、URL 結構與 SEO metadata（title、description、canonical、Open Graph、JSON-LD、`sitemap.xml`），除非需求寫明要改。新文章路徑維持 `/notes/<slug>`，canonical 不帶 `.html`。
 
@@ -60,7 +60,7 @@ GitHub 上的 `main` 是唯一真相來源。本機（含 Claude Code）與雲�
 - 每次開工前先 `git pull`，同步最新 `main`，再從 `main` 開分支。
 - 改完務必 commit 並 push。功能改版走分支與 Pull Request，避免直接在 `main` 上互相覆蓋。
 - 合併前先跑 `python3 scripts/check-static.py`，確認輸出 `PASS`。
-- 再用 Cloudflare Pages 的分支預覽看過頁面（至少首頁、改到的文章、`/about`、`/book`），確認後才合併進 `main`。
+- 再用 Cloudflare Pages 的分支預覽看過頁面（至少首頁、改到的文章、`/about`；`/book` 恢復後也要看），確認後才合併進 `main`。
 
 ## 部署與確認
 
