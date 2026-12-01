@@ -413,19 +413,34 @@ details.refs-box[open] .refs-hint { display: none; }
 </style>
 <link rel="stylesheet" href="/assets/engage.css">
 <script src="/assets/engage.js?v=20261129-a" defer></script>
+<link rel="stylesheet" href="/assets/clinic.css?v=20261201-mz">
+<link rel="stylesheet" href="/assets/magazine.css?v=20261201-a">
 <link rel="stylesheet" href="/assets/mobile.css">
-<link rel="stylesheet" href="/assets/clinic.css?v=20261201-d">
 </head>
-<body class="has-chrome t-page">
+<body id="top" class="has-chrome t-page mz">
+<div class="read-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="/"><span class="site-mark" aria-hidden="true">孔</span><span>孔哥物理治療師</span></a>
-    <a class="nav-quick" href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">加 LINE</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span><span></span></button>
+    <a class="site-brand" href="/" aria-label="孔哥物理治療師 首頁"><span class="site-mark" aria-hidden="true">孔</span></a>
+    <form class="mz-search" action="/" method="get" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <label class="sr-only" for="site-q">搜尋文章</label>
+      <input id="site-q" name="q" type="search" placeholder="搜尋文章…" autocomplete="off">
+      <button type="submit" aria-label="搜尋">›</button>
+    </form>
+    <a class="mz-icon" href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank" aria-label="LINE @emmsc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1l-.6 2.7c-.1.4.3.7.7.5l4-2.6c3.7-1.1 6.4-4.1 6.4-7.7 0-4-4-7.2-9-7.2Z"/><path d="M8 9v4h2M12 9v4M14.5 13V9l2.5 4V9" stroke-linecap="round"/></svg></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="網站導覽">
+      <form class="mz-search" action="/" method="get" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <label class="sr-only" for="site-q-m">搜尋文章</label>
+        <input id="site-q-m" name="q" type="search" placeholder="搜尋文章…" autocomplete="off">
+        <button type="submit" aria-label="搜尋">›</button>
+      </form>
       <a href="/#feed">文章</a>
-      <a href="/#about">關於</a>
-      <a class="nav-line" href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">加 LINE</a>
+      <a href="/about">關於</a>
+      <a href="/privacy">留言與資料說明</a>
+      <a href="https://www.instagram.com/hi_ptkong/" rel="noopener" target="_blank">Instagram</a>
     </nav>
   </div>
 </header>
@@ -759,7 +774,7 @@ details.refs-box[open] .refs-hint { display: none; }
     <li><a href="/notes/acsm-vs-nsca-resistance-training">ACSM 和 NSCA 的肌力訓練建議，差在哪？</a></li>
     </ul>
   </nav>
-  <a class="back" href="../#feed">← 回到所有貼文</a>
+  <a class="back" href="../#feed">← 回到所有文章</a>
 </article>
 <div id="cite-sheet" hidden role="dialog" aria-modal="false" aria-labelledby="cs-label">
   <div class="cs-card">
@@ -773,29 +788,10 @@ details.refs-box[open] .refs-hint { display: none; }
 <script src="/assets/scripts/cscs-bioenergetics-2-d23409545284.js"></script>
 
 <footer class="site-footer">
-  <div class="foot-grid">
-    <div>
-      <p class="foot-brand">孔哥物理治療師｜仁士居家物理治療所</p>
-      <p>臨床快二十年的物理治療師，專長骨科徒手治療、術後復健與運動傷害。一人親自評估與陪伴。</p>
-    </div>
-    <div>
-      <p class="foot-h">網站</p>
-      <a href="/">首頁</a>
-      <a href="/about">關於作者</a>
-      <a href="/#feed">專業分享</a>
-      <a href="/privacy">留言與資料說明</a>
-    </div>
-    <div>
-      <p class="foot-h">聯絡</p>
-      <a href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">LINE：@emmsc</a>
-      <a href="https://www.instagram.com/hi_ptkong/" rel="noopener" target="_blank">Instagram：@hi_ptkong</a>
-      <p>服務地區：桃園龜山、林口</p>
-      <p>門診地址與時段，歡迎透過 LINE 洽詢。</p>
-    </div>
-  </div>
-  <div class="foot-bottom">
-    <span>© 2026 孔哥物理治療師</span>
-    <span>本站內容僅供衛教參考，實際診斷與治療仍需由專業醫療人員面對面評估。</span>
+  <div class="mz-foot">
+    <p class="mz-social" id="line"><a href="https://www.instagram.com/hi_ptkong/" rel="noopener" target="_blank">Instagram</a><i class="mz-dot" aria-hidden="true"></i><a href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">LINE</a></p>
+    <p class="mz-copy">© 2026 孔哥物理治療師 — 本站內容僅供衛教參考，實際診斷與治療仍需由專業醫療人員面對面評估。</p>
+    <a class="mz-top" href="#top" aria-label="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>
   </div>
 </footer>
 <script src="/assets/clinic.js"></script>
