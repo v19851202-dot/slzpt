@@ -18,7 +18,8 @@ scripts/check-static.py   .claude/check.sh
 _headers  robots.txt  sitemap.xml  llms.txt
 ```
 
-- `assets/clinic.css`、`assets/clinic.js`：全站頁首、頁尾，以及首頁服務分頁。首頁已改為這組版面，不再走舊的 `home-base.css` 輪播。
+- `assets/clinic.css`、`assets/clinic.js`：全站頁首、頁尾與首頁版面。首頁已改為這組版面，不再走舊的 `home-base.css` 輪播。
+- 2026-12 起的視覺（參考 Tundra Performance 的風格，只借版面節奏，不用對方程式、照片或文案）：鼠尾草 `#6B8672` 主按鈕、赭色 `#B36F29` 小標與窄帶、紙色 `#FAFCFA` 淺底、`#32323C` 深底；按鈕一律藥丸形。中文標題 Noto Sans TC、英文與數字 Space Grotesk、筆記長文 Noto Serif TC。`/about`、`/book`、`/notes/*` 的 `<body>` 加 `t-page` 才套內頁樣式。首頁區塊順序：第一屏、服務（`#services`，內含 `#pricing` 錨點）、進行方式（`#process`）、關於（`#about`）、筆記（`#feed`）、加 LINE（`#line`）。
 - `assets/scripts/`：檔名含內容 SHA-256 前 12 碼，`_headers` 設 immutable。改檔後重算檔名並更新 HTML 引用；`check-static.py` 會對。
 - 文章分享與留言：在 `notes/*.html` 的 `</head>` 前引入 `engage.css`、`engage.js`、`mobile.css`。留言對到 `<link rel="canonical">`。API 是 `functions/api/comments.js`，資料表 `db/schema.sql`。
 - Cloudflare Pages 繫結：`DB`（正式 D1 `slzpt-comments`、預覽 `slzpt-comments-preview`）、`AI`（Workers AI；沒綁定或判斷失敗時，留言只靠規則過濾並公開）。不存原始 IP，只存當日雜湊。
