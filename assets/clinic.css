@@ -52,7 +52,7 @@ body.home {
 body.home a { color: inherit; }
 body.has-chrome { background: var(--c-paper); }
 
-.hero-t, .hero-t *, .ochre-band, .svc-item, .steps li, .founder, .founder *, .line-cta, .tile, body.home .btn, body.home #q, body.home .tab, body.home .subtab, .site-header, .site-header * { box-sizing: border-box; }
+.hero-t, .hero-t *, .ochre-band, .cred-card, .svc-item, .steps li, .founder, .founder *, .line-cta, .tile, body.home .btn, body.home #q, body.home .tab, body.home .subtab, .site-header, .site-header * { box-sizing: border-box; }
 
 /* ===== 頁首：深色、左標誌、右側描邊「加 LINE」＋鼠尾草「預約」 ===== */
 .site-header {
@@ -346,7 +346,7 @@ body.home .btn-line-dark:hover { background: var(--c-ink); color: var(--c-on-dar
 /* 關於孔哥：生活照＋文字 */
 .founder {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   gap: 56px;
   align-items: center;
 }
@@ -364,6 +364,26 @@ body.home .btn-line-dark:hover { background: var(--c-ink); color: var(--c-on-dar
 .founder p { margin: 0 0 14px; }
 .founder .alias { margin: 0 0 18px; color: var(--c-ink-2); font-size: 15px; }
 .founder .hero-actions { margin-top: 26px; }
+/* 資歷卡：只放孔哥本人提供、可查證的資歷，不放評價或數字宣傳 */
+.cred-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-top: 4px solid var(--c-ochre);
+  border-radius: var(--c-radius);
+  padding: 28px 28px 18px;
+}
+.cred-card h3 { margin: 0 0 12px; font-size: 20px; font-weight: 700; }
+.cred-list { list-style: none; margin: 0; padding: 0; }
+.cred-list li {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--c-line);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cred-list .k { color: var(--c-ochre); font-weight: 700; letter-spacing: .08em; font-size: 14px; }
 
 /* 筆記列表（保留原本篩選、搜尋、分類的結構，只換外觀） */
 .notes-head {

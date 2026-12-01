@@ -3,3 +3,6 @@
 /book /#line 302
 /book/ /#line 302
 /book.html /#line 302
+# 內部預覽頁 ip-preview 已下線（2026-12-01，個人網站只留建立信任的內容）。
+/ip-preview / 302
+/ip-preview.html / 302

@@ -17,7 +17,7 @@ class Page(HTMLParser):
     def handle_endtag(self,tag):
         if tag=='script': self.current=None
 
-pages=[root/'index.html',root/'about.html',root/'privacy.html',*([root/'book.html'] if (root/'book.html').exists() else []),root/'404.html',root/'ip-preview.html',*sorted((root/'notes').glob('*.html'))]
+pages=[root/'index.html',root/'about.html',root/'privacy.html',*([root/'book.html'] if (root/'book.html').exists() else []),root/'404.html',*([root/'ip-preview.html'] if (root/'ip-preview.html').exists() else []),*sorted((root/'notes').glob('*.html'))]
 for path in pages:
     page=Page(); page.feed(path.read_text())
     assert sum(tag=='h1' for tag,_ in page.tags)==1, path
@@ -85,10 +85,12 @@ notes=sorted((root/'notes').glob('*.html'))
 assert notes,('expected article pages in notes/',)
 pf_ref=re.compile(r'pixel-family[^"\'\s>]*\.(?:js|css)|family-pixel/')
 want=sorted(['pixel-family.css',pf_js[0].name])
+PF_ON=bool(pf_ref.findall((root/'index.html').read_text()))
 for path in all_html:
     refs=pf_ref.findall(path.read_text())
     if path==root/'index.html' or path in notes:
-        assert sorted(refs)==want,('index and articles must load pixel family CSS and JS once',path,refs)
+        # 2026-12-01 起小人預設下線（只留建立信任的內容）；要放回時首頁與所有文章需一起載入。
+        assert sorted(refs)==want or (not refs and not PF_ON),('index and articles must load pixel family CSS and JS once',path,refs)
     else:
         assert not refs,('pixel family only on home and article pages',path,refs)
 for path in [*root.glob('assets/**/*.js'),*root.glob('assets/**/*.css')]:
@@ -149,4 +151,4 @@ for path in new_files:
     if path.is_file():
         hits=[m for m in phone.findall(path.read_text()) if m!='0912-000-000']
         assert not hits,('phone number pattern in new file',path,hits)
-print(f'PASS: {len(pages)} HTML pages, local resource links, metadata, JavaScript syntax, cache hashes, enforced CSP, booking switch ({states[0]}), pixel family (home and {len(notes)} articles)')
+print(f'PASS: {len(pages)} HTML pages, local resource links, metadata, JavaScript syntax, cache hashes, enforced CSP, booking switch ({states[0]}), pixel family ('+(f'home and {len(notes)} articles' if PF_ON else 'off')+')')
