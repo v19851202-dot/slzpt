@@ -706,3 +706,72 @@ body.t-page .trap { background: var(--c-surface); border-color: var(--c-line); b
 
 /* 文章標題旁的小人：標題底色跟著紙色，不留白框 */
 body.t-page .pf-title-slot > h1 { background: var(--c-paper); }
+
+/* ===== 2026-12-01 結構回到最早版（文章＋關於），排版沿用 Tundra 風格 ===== */
+.intro-band { background: var(--c-dark); color: var(--c-on-dark); border-bottom: 4px solid var(--c-ochre); }
+.intro-band-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 44px 0 40px;
+}
+.intro-avatar {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--c-sage);
+  background: var(--c-dark-2);
+}
+.intro-band h1 {
+  margin: 0;
+  font-family: var(--c-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: var(--c-on-dark);
+}
+.intro-sub { margin: 8px 0 0; color: var(--c-on-dark-2); font-size: 15px; letter-spacing: .04em; }
+.intro-links { display: flex; gap: 10px; }
+.intro-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--c-pill);
+  border: 1px solid var(--c-on-dark);
+  color: var(--c-on-dark) !important;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+.intro-links a:first-child { background: var(--c-sage); border-color: var(--c-sage); }
+.intro-links a:hover { background: rgba(250, 252, 250, .12); }
+.intro-links a:first-child:hover { background: var(--c-sage-hover); }
+.kicker.en-only { font-family: var(--c-en); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+#feed { padding-top: 64px; }
+.about-intro { max-width: 760px; }
+.about-intro h2 { margin-bottom: 22px; }
+.about-prose { border-left: 3px solid var(--c-ochre); padding-left: 24px; }
+.about-prose p, .about-prose li { font-family: var(--c-serif); font-size: 17px; line-height: 1.95; color: var(--c-ink); }
+.about-prose p { margin: 0 0 16px; }
+.about-prose ul { margin: 0 0 16px; padding-left: 1.2em; }
+.about-prose li { margin-bottom: 6px; }
+.about-prose strong { font-family: var(--c-sans); font-weight: 700; color: var(--c-sage-hover); }
+.about-more { margin: 24px 0 0; }
+.about-more a { color: var(--c-sage-hover); font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+.about-more a:hover { text-decoration: underline; }
+#about { padding-bottom: 88px; }
+@media (max-width: 900px) {
+  .intro-band-inner { grid-template-columns: auto minmax(0, 1fr); }
+  .intro-links { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .intro-band-inner { gap: 16px; padding: 28px 0 28px; }
+  .intro-avatar { width: 72px; height: 72px; }
+  .intro-links a { flex: 1; justify-content: center; }
+  .about-prose { padding-left: 16px; }
+}
