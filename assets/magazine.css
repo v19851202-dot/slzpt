@@ -398,48 +398,6 @@ body.home.mz .imgpost .mz-read { pointer-events: none; }
 body.home.mz .imgpost:hover .mz-read { color: var(--m-accent-text) !important; }
 .post-dialog .mz-read, .post-dialog .mz-byline { display: none; }
 
-/* 精選：第一篇上方的大圖（目前是佔位，等孔哥提供照片再換） */
-.mz-cover {
-  display: block;
-  position: relative;
-  width: min(var(--m-wide), calc(100vw - 48px));
-  margin: 0 0 48px calc((100% - min(var(--m-wide), calc(100vw - 48px))) / 2);
-  height: 500px;
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-}
-.cover-placeholder .cover-fill {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #E9E3DB 0%, #DCD5CC 48%, #CFC8BF 100%);
-  transition: transform .6s ease;
-}
-.mz-cover:hover .cover-fill { transform: scale(1.1); }
-.cover-placeholder .cover-note {
-  position: absolute;
-  left: 20px;
-  bottom: 16px;
-  font-family: var(--m-sans);
-  font-size: 13px;
-  letter-spacing: .06em;
-  color: #11111180;
-}
-.mz-cover .cover-arrow {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--m-bg);
-  color: var(--m-ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.mz-cover .cover-arrow svg { width: 18px; height: 18px; }
-body.home.mz .mz-post.is-featured { padding-top: 48px !important; }
 
 /* 載入更多：全寬藥丸、細邊框、淡漸層 */
 .mz-more {
@@ -809,7 +767,6 @@ body.mz .nf .home {
   .mz-post::after { margin-top: 36px; }
   body.home.mz .note-title { font-size: 28px; line-height: 1.36; margin-bottom: 18px; }
   body.home.mz .note-sub, body.home.mz .post-text { font-size: 16px; }
-  .mz-cover { height: 300px; margin-bottom: 36px; }
   body.home.mz .imgpost img { max-height: 260px; }
   .mz-about { padding-top: 72px; }
   .mz-about h2 { font-size: 28px; }
@@ -832,8 +789,6 @@ body.mz .nf .home {
 }
 @media (prefers-reduced-motion: reduce) {
   .mz-reveal { opacity: 1; transform: none; transition: none; }
-  .cover-placeholder .cover-fill { transition: none; }
-  .mz-cover:hover .cover-fill { transform: none; }
   body.mz .nav-toggle span { transition: none; }
 }
 
@@ -842,9 +797,6 @@ body.mz #feed { padding-top: 0; }
 body.mz #about { padding-bottom: 0; }
 body.mz #line { padding-bottom: 0; }
 body.home.mz .tab, body.home.mz .subtab { text-align: left; }
-@media (max-width: 760px) {
-  .mz-cover { width: 100%; margin-left: 0; margin-right: 0; }
-}
 body.t-page.mz article.page > section.summary > h2 { margin: 0 0 8px; font-size: 19px; }
 body.t-page.mz .cite-toggle { margin-bottom: 16px; }
 /* 部分頁面自帶 *{box-sizing:border-box}，版心一律以內容寬 624px 計 */
