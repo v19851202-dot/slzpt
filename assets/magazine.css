@@ -281,6 +281,7 @@ body.mz .site-nav .mz-search { display: none; }
   letter-spacing: .01em;
 }
 .mz-intro .intro-sub { margin: 4px 0 0; font-family: var(--m-sans); font-size: 14px; color: var(--m-ink-2); letter-spacing: .02em; }
+.mz-intro .intro-sub span { white-space: nowrap; }
 
 /* ===== 首頁：分類與搜尋（小字、底線表示選中） ===== */
 .mz-filter {
