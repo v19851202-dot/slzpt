@@ -43,20 +43,43 @@
 
 ## 線上預約開關
 
-預約入口有三個：首頁右上「預約」、首頁側邊選單「預約物理治療」、首頁關於區與 `/about` 的「預約物理治療」。三個都只連到 `/book`，**要不要開放線上預約，只由 `book.html` 決定**。`scripts/check-static.py` 會擋下直接連到 `book.slzpt.com` 的入口。
+### 目前：暫停（2026-12-01 起）
 
-- **目前：關閉**。`book.html` 顯示「線上預約準備中」並導向 LINE @emmsc；頁面設 `noindex`，不放進 `sitemap.xml`。
-- **開放時**（clinic-booking 已部署到 `https://book.slzpt.com`、改期取消的本人驗證已補上）：
-  1. 把 `book.html` 裡 `data-booking="closed"` 那一整塊換成：
-     ```html
-     <div class="status" data-booking="open">
-       <b>選時段、留下姓名電話就完成</b>
-       <p>送出後我會打電話跟你確認。不方便上網的話，也可以用 LINE 約。</p>
-       <a class="btn" href="https://book.slzpt.com">開始線上預約</a>
-       <p><a href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">或用 LINE 預約（@emmsc）</a></p>
-     </div>
-     ```
-  2. 刪掉 `<meta name="robots" content="noindex">`，並把 `https://slzpt.com/book` 加進 `sitemap.xml`。
-  3. 跑 `.claude/check.sh`，應顯示 `booking switch (open)`。
+孔士硯決定：「預約先暫時不放，等治療所官網上線後個人網站預約再放上去」。所以：
+
+- `book.html` 已從 repo 移除（原始檔留在 git 歷史，最後版本在 commit `c5e16e3`）。
+- `_redirects` 把 `/book`、`/book/`、`/book.html` 用 **302** 暫時轉到首頁聯絡區 `/#line`。之後要放回，**不要改成 301**。
+- 全站已拿掉預約入口：頁首「預約」、手機常駐「預約」、首頁第一屏與服務卡片、加 LINE 區的預約按鈕、頁尾「預約」，以及 `/about` 的「預約諮詢」。聯絡方式（LINE @emmsc、Instagram @hi_ptkong）都保留。
+- `scripts/check-static.py` 在沒有 `book.html` 時會顯示 `booking switch (paused)`，並擋下任何連到 `/book` 的連結、301 轉址，以及 sitemap 裡的 `/book`。
+
+### 恢復 /book（治療所官網上線、孔哥同意後）
+
+1. 拿回原始頁面：`git show c5e16e3:book.html > book.html`
+2. 刪掉 `_redirects` 裡的三行 `/book` 轉址。檔案只剩註解的話，可以整個刪掉。
+3. 把入口加回來。可以參考 commit `c5e16e3` 的 `index.html`、`about.html`、`notes/*.html`、`privacy.html`、`404.html`、`ip-preview.html`：
+   - 頁首的 `<a class="nav-cta" href="/book">預約</a>`
+   - 手機常駐的 `nav-quick`
+   - 頁尾的 `<a href="/book">預約</a>`
+   - 首頁第一屏「加 LINE 預約」、服務卡片按鈕、加 LINE 區按鈕
+   - `/about` 的「預約：預約諮詢」
+   - `assets/clinic.css` 裡 `.nav-line` 改回描邊樣式
+4. 把 `scripts/test-pixel-family.js` 的 `/book` 檢查加回去。
+5. 跑 `.claude/check.sh`，應該顯示 `booking switch (closed)`。這時頁面仍是 `noindex`，也不進 sitemap。
+
+### 開放線上預約（之後 /book 已恢復時）
+
+clinic-booking 已部署到 `https://book.slzpt.com`、改期取消的本人驗證也補上之後：
+
+1. 把 `book.html` 裡 `data-booking="closed"` 那一整塊換成：
+   ```html
+   <div class="status" data-booking="open">
+     <b>選時段、留下姓名電話就完成</b>
+     <p>送出後我會打電話跟你確認。不方便上網的話，也可以用 LINE 約。</p>
+     <a class="btn" href="https://book.slzpt.com">開始線上預約</a>
+     <p><a href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">或用 LINE 預約（@emmsc）</a></p>
+   </div>
+   ```
+2. 刪掉 `<meta name="robots" content="noindex">`，並把 `https://slzpt.com/book` 加進 `sitemap.xml`。
+3. 跑 `.claude/check.sh`，應該顯示 `booking switch (open)`。
 
 品質閘門：`.claude/check.sh`（= `python3 scripts/check-static.py`）。

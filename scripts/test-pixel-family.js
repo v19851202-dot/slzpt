@@ -198,7 +198,7 @@ async function main() {
       await ctx.close();
     }
 
-    for (const p of ['/about', '/book', '/privacy']) {
+    for (const p of ['/about', '/privacy']) {
       const { ctx, page } = await newPage({ viewport: { width: 1280, height: 800 } }, p);
       const pixelRequests = [];
       page.on('request', (r) => { if (/pixel-family|family-pixel/.test(r.url())) pixelRequests.push(r.url()); });

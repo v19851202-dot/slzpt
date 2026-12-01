@@ -17,7 +17,7 @@ class Page(HTMLParser):
     def handle_endtag(self,tag):
         if tag=='script': self.current=None
 
-pages=[root/'index.html',root/'about.html',root/'privacy.html',root/'book.html',root/'404.html',root/'ip-preview.html',*sorted((root/'notes').glob('*.html'))]
+pages=[root/'index.html',root/'about.html',root/'privacy.html',*([root/'book.html'] if (root/'book.html').exists() else []),root/'404.html',root/'ip-preview.html',*sorted((root/'notes').glob('*.html'))]
 for path in pages:
     page=Page(); page.feed(path.read_text())
     assert sum(tag=='h1' for tag,_ in page.tags)==1, path
@@ -52,17 +52,27 @@ BOOKING_HOST='book.slzpt.com'
 for path in pages:
     if path.name!='book.html':
         assert BOOKING_HOST not in path.read_text(),('booking entry must link to /book, not the booking system directly',path)
-book=(root/'book.html').read_text()
-states=re.findall(r'data-booking="(open|closed)"',book)
-assert len(states)==1,('book.html needs exactly one data-booking="open|closed" block',states)
-noindex='<meta name="robots" content="noindex">' in book
-in_sitemap='https://slzpt.com/book' in (root/'sitemap.xml').read_text()
-if states[0]=='closed':
-    assert BOOKING_HOST not in book,'booking is closed but book.html links to the booking system'
-    assert noindex and not in_sitemap,'closed booking page must be noindex and left out of sitemap.xml'
+if (root/'book.html').exists():
+    book=(root/'book.html').read_text()
+    states=re.findall(r'data-booking="(open|closed)"',book)
+    assert len(states)==1,('book.html needs exactly one data-booking="open|closed" block',states)
+    noindex='<meta name="robots" content="noindex">' in book
+    in_sitemap='https://slzpt.com/book' in (root/'sitemap.xml').read_text()
+    if states[0]=='closed':
+        assert BOOKING_HOST not in book,'booking is closed but book.html links to the booking system'
+        assert noindex and not in_sitemap,'closed booking page must be noindex and left out of sitemap.xml'
+    else:
+        assert 'https://'+BOOKING_HOST in book,'booking is open but book.html has no link to the booking system'
+        assert not noindex,'open booking page should be indexable'
 else:
-    assert 'https://'+BOOKING_HOST in book,'booking is open but book.html has no link to the booking system'
-    assert not noindex,'open booking page should be indexable'
+    # 預約暫停（2026-12-01 起）：book.html 移除，/book 以 302 暫時轉到首頁聯絡區，任何頁面都不得有預約入口。
+    states=['paused']
+    redirects=(root/'_redirects').read_text()
+    assert re.search(r'^/book\s+/#line\s+302\s*$',redirects,re.M),'paused booking needs "/book /#line 302" in _redirects'
+    assert not re.search(r'^/book\S*\s+\S+\s+301',redirects,re.M),'booking pause must use 302, not 301'
+    assert 'slzpt.com/book' not in (root/'sitemap.xml').read_text(),'paused booking must not be in sitemap.xml'
+    for path in pages:
+        assert not re.search(r'href="(?:https://slzpt\.com)?/book(?:[/?#"]|\.html)',path.read_text()),('booking entry while booking is paused',path)
 # 全家像素小人：首頁頁首走道與文章標題旁，不外連、不收資料、尊重減少動態、z-index 低於頁首與跳到內容。
 all_html=[p for p in root.rglob('*.html') if not {'node_modules','.git','.wrangler'}&set(p.parts)]
 for path in all_html:
