@@ -3,17 +3,19 @@
 
 ## 文章的分享與留言
 
-每篇 `notes/*.html` 文章在 `</head>` 前加入以下資源，文章底部就會出現「分享這篇」與「留言」：
+每篇 `notes/*.html` 文章在 `</head>` 前加入以下資源，文章底部就會出現「分享這篇」與「留言」（2026-12 雜誌版起，`clinic.css`、`magazine.css` 放在 `mobile.css` 前面，`mobile.css` 仍是最後一行）：
 
 ```html
 <link rel="stylesheet" href="/assets/engage.css">
 <script src="/assets/engage.js?v=20261129-a" defer></script>
+<link rel="stylesheet" href="/assets/clinic.css?v=20261201-mz">
+<link rel="stylesheet" href="/assets/magazine.css?v=20261201-a">
 <link rel="stylesheet" href="/assets/mobile.css">
 ```
 
 `/assets/mobile.css` 是手機版閱讀優化（600px 以下生效）：內文 17px、次要文字至少 13px、按鈕與連結至少 44px 高、輸入框 16px。要放在 `</head>` 前**最後一行**，才能蓋過頁面內的樣式。
 
-- 區塊會自動放在最後一個「← 回到所有貼文」連結前面；文章要有 `<link rel="canonical">`，留言才能對應到那一篇。
+- 區塊會自動放在最後一個 `a.back`（文末「← 回到所有文章」）連結前面；文章要有 `<link rel="canonical">`，留言才能對應到那一篇。
 - 留言 API：`functions/api/comments.js`；資料表：`db/schema.sql`。
 - Cloudflare Pages 繫結：`DB`（正式站 D1 `slzpt-comments`、預覽站 `slzpt-comments-preview`）、`AI`（Workers AI）。
 - 過濾：機器人陷阱、送出太快、洗版限制、禁止連結與電話、廣告關鍵字，再由 Workers AI 判斷廣告、無關、攻擊性留言；被擋的留言存成 `status = 'blocked'`，不會公開。AI 沒有綁定或判斷失敗時，留言直接公開（只靠規則過濾）。
@@ -24,7 +26,7 @@
 - `assets/scripts/` 的檔名含內容 SHA-256 前 12 碼，使用 immutable 快取；修改檔案後須重新計算名稱並更新 HTML 引用。`python3 scripts/check-static.py` 會檢查。
 - `assets/hero.js`：手機與電腦都自動輪播並播放影片，沒有暫停按鈕；只有分頁在背景或系統開啟「減少動態效果」時停止。輪到某張時才載入該張 MP4。可用方向鍵切換。
 - 影片與封面以最高畫質輸出（H.264 CRF 16、原始解析度與影格率；封面 WebP 品質 100）。
-- 首頁原始樣式在 `assets/home-base.css`，主題與手機覆寫依序為 `theme.css`、`mobile.css`、`theme-m.css`。保留此順序。
+- 舊首頁樣式 `assets/home-base.css`、`theme.css`、`theme-m.css` 與 `hero.js` 目前沒有頁面引用（2026-12 雜誌版首頁改用 `clinic.css` → `magazine.css` → `mobile.css`），檔案保留。
 - 天氣 API 已停用，回傳 410，不再傳送大略位置至第三方。
 - `_headers` 對新的 pages.dev 正式與預覽部署加上 noindex；舊部署不會因此自動更新或變成私密。正式替代域名轉址、歷史預覽存取限制、WAF、正式／預覽 DB 隔離與備份，須在 Cloudflare 後台管理。
 
@@ -83,3 +85,15 @@ clinic-booking 已部署到 `https://book.slzpt.com`、改期取消的本人驗�
 3. 跑 `.claude/check.sh`，應該顯示 `booking switch (open)`。
 
 品質閘門：`.claude/check.sh`（= `python3 scripts/check-static.py`）。
+
+## 版面檢查（手機 390px）
+
+`scripts/check-layout.js` 用無頭 Chrome 打開首頁、`notes/*`、`/about`、`/privacy`，在 390px 寬檢查沒有水平捲動、console 沒有 CSP 違規或 JS 錯誤，並測首頁「載入更多」與搜尋。CSP 從 `_headers` 讀出，攔截 HTML 回應時加上，跟正式站一致。失敗會 exit 1。
+
+- **需要 `puppeteer-core` 與本機 Chrome**（不放進 `check-static.py`，那支必須不連網、不需安裝套件）。
+- 先開支援「不帶 `.html` 網址」的本機伺服器，再執行：
+  ```bash
+  PUPPETEER_CORE=/path/to/node_modules/puppeteer-core CHROME=/usr/bin/google-chrome \
+    node scripts/check-layout.js http://localhost:8812
+  ```
+
