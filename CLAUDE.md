@@ -19,7 +19,7 @@ _headers  robots.txt  sitemap.xml  llms.txt
 ```
 
 - `assets/clinic.css`、`assets/clinic.js`：全站頁首、頁尾與首頁版面。首頁已改為這組版面，不再走舊的 `home-base.css` 輪播。
-- 2026-12 起的視覺（參考 Tundra Performance 的風格，只借版面節奏，不用對方程式、照片或文案）：鼠尾草 `#6B8672` 主按鈕、赭色 `#B36F29` 小標與窄帶、紙色 `#FAFCFA` 淺底、`#32323C` 深底；按鈕一律藥丸形。中文標題 Noto Sans TC、英文與數字 Space Grotesk、筆記長文 Noto Serif TC。`/about`、`/notes/*`（以及恢復後的 `/book`）的 `<body>` 加 `t-page` 才套內頁樣式。首頁區塊順序：第一屏、服務（`#services`，內含 `#pricing` 錨點）、進行方式（`#process`）、關於（`#about`）、筆記（`#feed`）、加 LINE（`#line`）。
+- 2026-12 起的視覺（參考 Tundra Performance 的風格，只借版面節奏，不用對方程式、照片或文案）：鼠尾草 `#6B8672` 主按鈕、赭色 `#B36F29` 小標與窄帶、紙色 `#FAFCFA` 淺底、`#32323C` 深底；按鈕一律藥丸形。中文標題 Noto Sans TC、英文與數字 Space Grotesk、筆記長文 Noto Serif TC。`/about`、`/notes/*`（以及恢復後的 `/book`）的 `<body>` 加 `t-page` 才套內頁樣式。首頁結構（2026-12-01 起，照最早版 94f5f0c）：深色介紹帶（頭像、`h1` 孔哥物理治療師）→ 文章 `#feed`（全部／心情／專業分享）→ 關於 `#about`（沿用 94f5f0c 的介紹原文）；頁尾聯絡欄 `#line` 是 `/book` 302 的落點。
 - `assets/scripts/`：檔名含內容 SHA-256 前 12 碼，`_headers` 設 immutable。改檔後重算檔名並更新 HTML 引用；`check-static.py` 會對。
 - 文章分享與留言：在 `notes/*.html` 的 `</head>` 前引入 `engage.css`、`engage.js`、`mobile.css`。留言對到 `<link rel="canonical">`。API 是 `functions/api/comments.js`，資料表 `db/schema.sql`。
 - Cloudflare Pages 繫結：`DB`（正式 D1 `slzpt-comments`、預覽 `slzpt-comments-preview`）、`AI`（Workers AI；沒綁定或判斷失敗時，留言只靠規則過濾並公開）。不存原始 IP，只存當日雜湊。
@@ -35,15 +35,17 @@ _headers  robots.txt  sitemap.xml  llms.txt
 
 - 每頁恰好一個 `h1`。除 `404.html` 外，canonical 必須是 `https://slzpt.com/` 加上不含 `.html` 的路徑。
 - 檢查腳本會呼叫 `node --check` 掃 `assets/**/*.js` 與 `functions/**/*.js`。它不連網、不需安裝套件，本機要有 Node。
-- 首頁 `#services`、`#pricing` 的三項服務名稱與關於頁、預約頁一致，且這兩區不出現「分鐘」。
+- 服務名稱以關於頁為準；首頁目前不放服務與費用區，若之後加回，名稱與關於頁一致，且不出現「分鐘」。
 - 對外聯絡維持 LINE @emmsc 與 Instagram @hi_ptkong。不要新增電話、門牌或第三方預約連結。
+
+- 2026-12-01 起「個人網站只留建立信任的內容」（孔士硯）：首頁只留文章與介紹（孔哥：結構和介紹照最早版本，排版用新的），不放行銷口號、服務／價格區塊與裝飾；全家像素小人預設下線（檔案仍在 repo，`check-static.py` 會顯示 `pixel family (off)`，要放回時首頁與所有文章需一起載入）；內部預覽頁 `ip-preview` 已移除並以 302 轉回首頁。資歷只寫孔哥本人提供的事實，不放評價、星等或數字宣傳。
 
 ## 品牌與文案規範
 
 - 個人品牌是「孔哥物理治療師」（2026-11-26 起）。本名「孔士硯」留在關於頁、結構化資料（Person `name`）與專業資歷，不要拿來當全站招牌。舊品牌名「阿硯物理治療師」可留在 Person `alternateName`（搜尋延續）與留言保留字。現用暱稱「孔哥」可出現在頁面稱呼，並與「孔哥物理治療師」、「阿硯」、「阿硯物理治療師」、本名一併列為留言保留字，避免他人冒充。
 - 治療所名稱是「仁士居家物理治療所」（JSON-LD 為 `MedicalClinic`）。到府主要寫桃園龜山、林口；不要自行擴大服務地區。
 - 三項主力服務，名稱保持一致：徒手與運動治療、居家復健、高齡長輩與特殊體適能。
-- 治療所所有療程皆為每節 50 分鐘，到府也是一節 50 分鐘。首頁服務區（`#services`）與費用區（`#pricing`）不標示療程分鐘數。預約頁 `book.html`（恢復後）可以標 50 分鐘。林口、龜山區內到府一次 2,500 元、區內車馬費已含，已寫在首頁；區外依距離加收車馬費，詢問時告知，不寫車馬費金額。
+- 治療所所有療程皆為每節 50 分鐘，到府也是一節 50 分鐘。首頁目前沒有服務與費用區；若之後加回，不標示療程分鐘數。預約頁 `book.html`（恢復後）可以標 50 分鐘。林口、龜山區內到府一次 2,500 元、區內車馬費已含；區外依距離加收車馬費，詢問時告知，不寫車馬費金額。
 - 語氣保持自然、真誠的台灣物理治療師口吻。不放虛構評價、星等，也不寫誇大療效。衛教附得出處；有爭議就寫還不確定。內容是衛教參考，不能取代當面評估；警訊導向先就醫。
 - 不改既有文章路徑、URL 結構與 SEO metadata（title、description、canonical、Open Graph、JSON-LD、`sitemap.xml`），除非需求寫明要改。新文章路徑維持 `/notes/<slug>`，canonical 不帶 `.html`。
 

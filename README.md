@@ -56,7 +56,7 @@
 
 1. 拿回原始頁面：`git show c5e16e3:book.html > book.html`
 2. 刪掉 `_redirects` 裡的三行 `/book` 轉址。檔案只剩註解的話，可以整個刪掉。
-3. 把入口加回來。可以參考 commit `c5e16e3` 的 `index.html`、`about.html`、`notes/*.html`、`privacy.html`、`404.html`、`ip-preview.html`：
+3. 把入口加回來。可以參考 commit `c5e16e3` 的 `index.html`、`about.html`、`notes/*.html`、`privacy.html`、`404.html`：
    - 頁首的 `<a class="nav-cta" href="/book">預約</a>`
    - 手機常駐的 `nav-quick`
    - 頁尾的 `<a href="/book">預約</a>`
