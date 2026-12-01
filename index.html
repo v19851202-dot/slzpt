@@ -74,148 +74,145 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/clinic.css?v=20261201-d">
+<link rel="stylesheet" href="/assets/clinic.css?v=20261201-mz">
+<link rel="stylesheet" href="/assets/magazine.css?v=20261201-a">
+<link rel="stylesheet" href="/assets/mobile.css">
 </head>
-<body class="home has-chrome">
+<body id="top" class="home has-chrome mz">
 <a class="skip" href="#main">跳到內容</a>
+<div class="read-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="/"><span class="site-mark" aria-hidden="true">孔</span><span>孔哥物理治療師</span></a>
-    <a class="nav-quick" href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">加 LINE</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span><span></span></button>
+    <a class="site-brand" href="/" aria-label="孔哥物理治療師 首頁"><span class="site-mark" aria-hidden="true">孔</span></a>
+    <form class="mz-search" action="/" method="get" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <label class="sr-only" for="site-q">搜尋文章</label>
+      <input id="site-q" name="q" type="search" placeholder="搜尋文章…" autocomplete="off">
+      <button type="submit" aria-label="搜尋">›</button>
+    </form>
+    <a class="mz-icon" href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank" aria-label="LINE @emmsc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1l-.6 2.7c-.1.4.3.7.7.5l4-2.6c3.7-1.1 6.4-4.1 6.4-7.7 0-4-4-7.2-9-7.2Z"/><path d="M8 9v4h2M12 9v4M14.5 13V9l2.5 4V9" stroke-linecap="round"/></svg></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="網站導覽">
-      <a href="#feed">文章</a>
-      <a href="#about">關於</a>
-      <a class="nav-line" href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">加 LINE</a>
+      <form class="mz-search" action="/" method="get" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <label class="sr-only" for="site-q-m">搜尋文章</label>
+        <input id="site-q-m" name="q" type="search" placeholder="搜尋文章…" autocomplete="off">
+        <button type="submit" aria-label="搜尋">›</button>
+      </form>
+      <a href="/#feed">文章</a>
+      <a href="/about">關於</a>
+      <a href="/privacy">留言與資料說明</a>
+      <a href="https://www.instagram.com/hi_ptkong/" rel="noopener" target="_blank">Instagram</a>
     </nav>
   </div>
 </header>
 <main id="main">
-  <section class="intro-band" aria-labelledby="site-title">
-    <div class="wrap intro-band-inner">
-      <img class="intro-avatar" src="/assets/img/avatar.webp" width="96" height="96" alt="面向海的馬賽克地景。">
-      <div>
-        <h1 id="site-title">孔哥物理治療師</h1>
-        <p class="intro-sub">孔士硯 · 物理治療師 · 仁士居家物理治療所</p>
-      </div>
-      <nav class="intro-links" aria-label="本頁">
-        <a href="#feed">文章</a>
-        <a href="#about">→ 關於</a>
-      </nav>
+  <section class="mz-col mz-intro" aria-labelledby="site-title">
+    <img class="mz-avatar" src="/assets/img/avatar.webp" width="56" height="56" alt="面向海的馬賽克地景。">
+    <div>
+      <h1 id="site-title">孔哥物理治療師</h1>
+      <p class="intro-sub">孔士硯 · 物理治療師 · 仁士居家物理治療所</p>
     </div>
   </section>
 
-  <section class="section" id="feed" aria-labelledby="feed-title">
-    <div class="wrap">
-      <div class="notes-head">
-        <div>
-          <p class="kicker en-only">Articles</p>
-          <h2 id="feed-title">文章</h2>
-        </div>
-        <div class="notes-tools">
-          <label for="q" class="sr-only">搜尋文章</label>
-          <input id="q" type="search" placeholder="搜尋文章" autocomplete="off">
-        </div>
-      </div>
+  <section class="mz-col" id="feed" aria-labelledby="feed-title">
+    <h2 id="feed-title" class="sr-only">文章</h2>
+    <div class="mz-filter">
       <div class="tabs" role="toolbar" aria-label="篩選貼文">
         <button class="tab" type="button" data-filter="all" aria-pressed="true">全部</button>
         <button class="tab" type="button" data-filter="mood" aria-pressed="false">心情</button>
         <button class="tab" type="button" data-filter="note" aria-pressed="false">專業分享</button>
       </div>
       <div class="subtabs" role="toolbar" aria-label="細項分類" hidden></div>
-      <div class="grid">
-              <!-- 新貼文放在最上面。data-cat：mood = 心情、note = 專業分享。細項會依標題與摘要自動分類（規則在下方 CATS）；要指定細項就加 data-sub="代號"。 -->
-              <a class="tile notepost" data-cat="note" href="/notes/hip-dip" data-sub="training">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-11-30">2026.11.30</time></div>
-                  <h3 class="note-title">側腰那一道凹，是骨盆歪掉了嗎？</h3>
-                  <p class="note-sub">臀凹陷多半是骨骼和軟組織的外形。薦髂關節活動很小，目前沒有研究顯示靠訓練就能改骨頭位置。</p>
-                </div>
-                <span class="note-more">閱讀全文</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/cscs-contraction-kinetic-chain">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-11-29">2026.11.29</time></div>
-                  <h3 class="note-title">CSCS 筆記：向心、離心，以及開放鏈和閉鎖鏈</h3>
-                  <p class="note-sub">向心、等長、離心怎麼選，開放鏈和閉鎖鏈什麼時候用。附力量－速度與膝伸直／深蹲示意，以及可篩選的時機表。</p>
-                </div>
-                <span class="note-more">開始互動</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/cscs-bioenergetics">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-11-04">2026.11.04</time></div>
-                  <h3 class="note-title">CSCS 筆記：生物能量學</h3>
-                  <p class="note-sub">拉時間看主要能量系統、切換看乳酸閾值移動、算間歇休息時間，附考題與翻面卡。</p>
-                </div>
-                <span class="note-more">開始互動</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/neck-pain-red-flags">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-10-31">2026.10.31</time></div>
-                  <h3 class="note-title">肩頸痠痛是哪裡出了問題？什麼情況要先看醫師？</h3>
-                  <p class="note-sub">肩頸痠痛系列 1：怎麼分類、手麻是不是壓到神經、要先就醫的警訊，附自我檢查。</p>
-                </div>
-                <span class="note-more">閱讀全文</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/ankle-sprain-cai">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-10-26">2026.10.26</time></div>
-                  <h3 class="note-title">扭到腳踝，能走路就算好了嗎？</h3>
-                  <p class="note-sub">扭傷 10 個常見問題：要不要照 X 光、要不要冰敷、一扭再扭怎麼練、什麼時候可以回場上。</p>
-                </div>
-                <span class="note-more">閱讀全文</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/acsm-vs-nsca-resistance-training">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-10-28">2026.10.28</time></div>
-                  <h3 class="note-title">ACSM 和 NSCA 的肌力訓練建議，差在哪？</h3>
-                  <p class="note-sub">2026 新版 ACSM 立場聲明 vs NSCA：負荷、組數、休息怎麼選，附互動比較。</p>
-                </div>
-                <span class="note-more">閱讀全文</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/cscs-body-systems">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-10-28">2026.10.28</time></div>
-                  <h3 class="note-title">CSCS 筆記：肌絲滑動、肌纖維類型與運動單位徵召</h3>
-                  <p class="note-sub">拉滑桿看肌小節收縮、比較三型肌纖維、模擬運動單位徵召，附考題與翻面卡。</p>
-                </div>
-                <span class="note-more">開始互動</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/cscs-biomechanics">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-10-26">2026.10.26</time></div>
-                  <h3 class="note-title">CSCS 筆記：生物力學互動教學</h3>
-                  <p class="note-sub">拖曳角度看力矩、切換槓桿、算爆發力，附考題與翻面卡。</p>
-                </div>
-                <span class="note-more">開始互動</span>
-              </a>
-              <a class="tile notepost" data-cat="note" href="/notes/cscs-endocrine">
-                <div>
-                  <div class="meta"><span>專業分享</span><time datetime="2026-10-25">2026.10.25</time></div>
-                  <h3 class="note-title">CSCS 筆記：阻力訓練的內分泌適應</h3>
-                  <p class="note-sub">睪固酮、生長激素、IGF-1、皮質醇，附原始研究出處。</p>
-                </div>
-                <span class="note-more">閱讀全文</span>
-              </a>
-              <article class="tile imgpost" data-cat="mood" tabindex="0" role="button" aria-haspopup="dialog" aria-label="打開完整貼文">
+      <div class="notes-tools">
+        <label for="q" class="sr-only">搜尋文章</label>
+        <input id="q" type="search" placeholder="搜尋文章…" autocomplete="off">
+      </div>
+    </div>
+    <div class="grid">
+              <!-- 新貼文放在最上面（第一篇會套精選樣式 is-featured）。data-cat：mood = 心情、note = 專業分享。細項會依標題與摘要自動分類（規則在 index-1 的 CATS）；要指定細項就加 data-sub="代號"。 -->
+              <article class="tile notepost mz-post is-featured" data-cat="note" href="/notes/hip-dip" data-sub="training">
+                <!-- 精選封面：佔位（cover-placeholder）。本站文章目前沒有適合的封面照，之後孔哥提供照片再換成 <img>。 -->
+                <a class="mz-cover cover-placeholder" href="/notes/hip-dip" tabindex="-1" aria-hidden="true"><span class="cover-fill"></span><span class="cover-note">封面照片待補</span><span class="cover-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+                <div class="meta"><span>專業分享</span><time datetime="2026-11-30">2026.11.30</time></div>
+                <h3 class="note-title"><a href="/notes/hip-dip">側腰那一道凹，是骨盆歪掉了嗎？</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-11-30">2026.11.30</time></p>
+                <p class="note-sub">臀凹陷多半是骨骼和軟組織的外形。薦髂關節活動很小，目前沒有研究顯示靠訓練就能改骨頭位置。</p>
+                <a class="note-more mz-read" href="/notes/hip-dip">閱讀全文<span class="sr-only">：側腰那一道凹，是骨盆歪掉了嗎？</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/cscs-contraction-kinetic-chain">
+                <div class="meta"><span>專業分享</span><time datetime="2026-11-29">2026.11.29</time></div>
+                <h3 class="note-title"><a href="/notes/cscs-contraction-kinetic-chain">CSCS 筆記：向心、離心，以及開放鏈和閉鎖鏈</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-11-29">2026.11.29</time></p>
+                <p class="note-sub">向心、等長、離心怎麼選，開放鏈和閉鎖鏈什麼時候用。附力量－速度與膝伸直／深蹲示意，以及可篩選的時機表。</p>
+                <a class="note-more mz-read" href="/notes/cscs-contraction-kinetic-chain">開始互動<span class="sr-only">：CSCS 筆記：向心、離心，以及開放鏈和閉鎖鏈</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/cscs-bioenergetics">
+                <div class="meta"><span>專業分享</span><time datetime="2026-11-04">2026.11.04</time></div>
+                <h3 class="note-title"><a href="/notes/cscs-bioenergetics">CSCS 筆記：生物能量學</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-11-04">2026.11.04</time></p>
+                <p class="note-sub">拉時間看主要能量系統、切換看乳酸閾值移動、算間歇休息時間，附考題與翻面卡。</p>
+                <a class="note-more mz-read" href="/notes/cscs-bioenergetics">開始互動<span class="sr-only">：CSCS 筆記：生物能量學</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/neck-pain-red-flags">
+                <div class="meta"><span>專業分享</span><time datetime="2026-10-31">2026.10.31</time></div>
+                <h3 class="note-title"><a href="/notes/neck-pain-red-flags">肩頸痠痛是哪裡出了問題？什麼情況要先看醫師？</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-10-31">2026.10.31</time></p>
+                <p class="note-sub">肩頸痠痛系列 1：怎麼分類、手麻是不是壓到神經、要先就醫的警訊，附自我檢查。</p>
+                <a class="note-more mz-read" href="/notes/neck-pain-red-flags">閱讀全文<span class="sr-only">：肩頸痠痛是哪裡出了問題？什麼情況要先看醫師？</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/ankle-sprain-cai">
+                <div class="meta"><span>專業分享</span><time datetime="2026-10-26">2026.10.26</time></div>
+                <h3 class="note-title"><a href="/notes/ankle-sprain-cai">扭到腳踝，能走路就算好了嗎？</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-10-26">2026.10.26</time></p>
+                <p class="note-sub">扭傷 10 個常見問題：要不要照 X 光、要不要冰敷、一扭再扭怎麼練、什麼時候可以回場上。</p>
+                <a class="note-more mz-read" href="/notes/ankle-sprain-cai">閱讀全文<span class="sr-only">：扭到腳踝，能走路就算好了嗎？</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/acsm-vs-nsca-resistance-training">
+                <div class="meta"><span>專業分享</span><time datetime="2026-10-28">2026.10.28</time></div>
+                <h3 class="note-title"><a href="/notes/acsm-vs-nsca-resistance-training">ACSM 和 NSCA 的肌力訓練建議，差在哪？</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-10-28">2026.10.28</time></p>
+                <p class="note-sub">2026 新版 ACSM 立場聲明 vs NSCA：負荷、組數、休息怎麼選，附互動比較。</p>
+                <a class="note-more mz-read" href="/notes/acsm-vs-nsca-resistance-training">閱讀全文<span class="sr-only">：ACSM 和 NSCA 的肌力訓練建議，差在哪？</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/cscs-body-systems">
+                <div class="meta"><span>專業分享</span><time datetime="2026-10-28">2026.10.28</time></div>
+                <h3 class="note-title"><a href="/notes/cscs-body-systems">CSCS 筆記：肌絲滑動、肌纖維類型與運動單位徵召</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-10-28">2026.10.28</time></p>
+                <p class="note-sub">拉滑桿看肌小節收縮、比較三型肌纖維、模擬運動單位徵召，附考題與翻面卡。</p>
+                <a class="note-more mz-read" href="/notes/cscs-body-systems">開始互動<span class="sr-only">：CSCS 筆記：肌絲滑動、肌纖維類型與運動單位徵召</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/cscs-biomechanics">
+                <div class="meta"><span>專業分享</span><time datetime="2026-10-26">2026.10.26</time></div>
+                <h3 class="note-title"><a href="/notes/cscs-biomechanics">CSCS 筆記：生物力學互動教學</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-10-26">2026.10.26</time></p>
+                <p class="note-sub">拖曳角度看力矩、切換槓桿、算爆發力，附考題與翻面卡。</p>
+                <a class="note-more mz-read" href="/notes/cscs-biomechanics">開始互動<span class="sr-only">：CSCS 筆記：生物力學互動教學</span></a>
+              </article>
+              <article class="tile notepost mz-post" data-cat="note" href="/notes/cscs-endocrine">
+                <div class="meta"><span>專業分享</span><time datetime="2026-10-25">2026.10.25</time></div>
+                <h3 class="note-title"><a href="/notes/cscs-endocrine">CSCS 筆記：阻力訓練的內分泌適應</a></h3>
+                <p class="mz-byline"><a href="/about">孔哥</a><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-10-25">2026.10.25</time></p>
+                <p class="note-sub">睪固酮、生長激素、IGF-1、皮質醇，附原始研究出處。</p>
+                <a class="note-more mz-read" href="/notes/cscs-endocrine">閱讀全文<span class="sr-only">：CSCS 筆記：阻力訓練的內分泌適應</span></a>
+              </article>
+              <article class="tile imgpost mz-post" data-cat="mood" tabindex="0" role="button" aria-haspopup="dialog" aria-label="打開完整貼文">
                 <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTgxODFCIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSJub25lIi8+CiAgPCEtLSBmbG9vciAtLT4KICA8cGF0aCBkPSJNNjAgMjY4IEgzNzAiLz4KICA8IS0tIGNoYWlyIC0tPgogIDxwYXRoIGQ9Ik05OCAyMDYgSDE1OCIvPgogIDxwYXRoIGQ9Ik05OCAyMDYgTDkyIDEyOCIvPgogIDxwYXRoIGQ9Ik0xMDQgMjA2IFYyNjYiLz4KICA8cGF0aCBkPSJNMTUyIDIwNiBWMjY2Ii8+CiAgPCEtLSBkZXNrIC0tPgogIDxwYXRoIGQ9Ik0xOTYgMTg2IEgzNjYiLz4KICA8cGF0aCBkPSJNMjEwIDE4NiBWMjY2Ii8+CiAgPHBhdGggZD0iTTM1MiAxODYgVjI2NiIvPgogIDwhLS0gcGVyc29uOiBoZWFkLCBiYWNrLCBsZWdzIC0tPgogIDxjaXJjbGUgY3g9IjE1MiIgY3k9Ijk0IiByPSIyMCIvPgogIDxwYXRoIGQ9Ik0xNDkgMTE0IFExMzggMTYwIDEyOCAyMDAiLz4KICA8cGF0aCBkPSJNMTI4IDIwMCBIMTkyIFYyNjIgSDIxMCIvPgogIDwhLS0gYXJtIHJlc3Rpbmcgb24gdGhlIGRlc2sgLS0+CiAgPHBhdGggZD0iTTE0NSAxMzQgTDE4OCAxNzYgTDIzOCAxODEiLz4KICA8IS0tIHNlY29uZCBhcm0gaG9sZGluZyB0aGUgYm9vayAtLT4KICA8cGF0aCBkPSJNMTQ3IDEyOCBMMTg0IDE2NiBMMjI2IDE3NiIvPgogIDwhLS0gcGVuY2lsIC0tPgogIDxwYXRoIGQ9Ik0yMzYgMTgxIEwyNTAgMTcwIi8+CiAgPCEtLSBvcGVuIGJvb2sgLS0+CiAgPHBhdGggZD0iTTIyNiAxODUgUTI0NiAxNzEgMjY2IDE4MiBRMjg2IDE3MSAzMDYgMTg1Ii8+CiAgPHBhdGggZD0iTTI2NiAxODIgVjE4NiIvPgogIDxwYXRoIGQ9Ik0yMzYgMTgwIFEyNDYgMTc1IDI1OCAxNzkiLz4KICA8cGF0aCBkPSJNMjc0IDE3OSBRMjg2IDE3NSAyOTggMTgwIi8+CiAgPCEtLSBzdGFjayBvZiBib29rcyAtLT4KICA8cmVjdCB4PSIzMTQiIHk9IjE3MCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE2IiByeD0iMS41Ii8+CiAgPHJlY3QgeD0iMzE4IiB5PSIxNTYiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxNCIgcng9IjEuNSIvPgogIDxyZWN0IHg9IjMxNiIgeT0iMTQ0IiB3aWR0aD0iNDAiIGhlaWdodD0iMTIiIHJ4PSIxLjUiLz4KICA8dGV4dCB4PSIzMzciIHk9IjE4MSIgZm9udC1mYW1pbHk9IkludGVyLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTgxODFCIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5DU0NTPC90ZXh0PgogIDwhLS0gZGVzayBsYW1wIC0tPgogIDxwYXRoIGQ9Ik0zNDIgMTQ0IFYxMzQgTDMxOCAxMDQiLz4KICA8cGF0aCBkPSJNMzA0IDEwMCBMMzI2IDkyIEwzMjIgMTE2IFoiLz4KICA8cGF0aCBkPSJNMzAwIDEyMiBMMjg0IDE0NiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA2Ii8+CiAgPHBhdGggZD0iTTMxMCAxMjYgTDMwMCAxNTYiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNiIvPgogIDwhLS0gdGhpbmtpbmcgbWFya3MgLS0+CiAgPHBhdGggZD0iTTE3OCA2NiBMMTg2IDU4Ii8+CiAgPHBhdGggZD0iTTE4OCA3NCBMMTk4IDcwIi8+CiAgPHBhdGggZD0iTTE2NiA2MCBMMTY4IDUwIi8+Cjwvc3ZnPgo=" alt="線條人坐在書桌前 K 書，桌上有攤開的書和一疊 CSCS 書">
                 <div>
                   <div class="meta"><span>心情</span><time datetime="2026-10-25">2026.10.25</time></div>
                   <p class="post-text">最近在準備 CSCS 考試。<br>嚴格來說，考試內容並不難，但畢竟是不同的領域，專業之間還是有差別。<br>該 K 的書，一頁都不能少。</p>
+                  <p class="mz-byline"><span class="mz-author-link">孔哥</span><i class="mz-dot" aria-hidden="true"></i>發佈於 <time datetime="2026-10-25">2026.10.25</time></p>
+                  <span class="mz-read">閱讀全文</span>
                 </div>
               </article>
-            
-
-      </div>
-      <p class="empty" hidden>還沒有貼文。</p>
     </div>
+    <button class="mz-more" type="button" hidden>載入更多</button>
+    <p class="empty" hidden>還沒有貼文。</p>
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="wrap about-intro">
-      <p class="kicker en-only">About</p>
-      <h2 id="about-title">關於</h2>
-      <div class="about-prose">
+  <section class="mz-col mz-about mz-reveal-on" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">關於</h2>
+    <div class="mz-prose">
         <p>我是一個不太聽話的中年大叔。</p>
         <p>白天是物理治療師，在臨床待了快二十年，專長是骨科徒手治療、術後復健和運動傷害。每天勸別人好好運動、好好休息，輪到自己的時候……嗯，知道跟做到，果然是兩回事。</p>
         <p>下班後，我是一個（偶爾）有在顧家的人，也是一個還想騎車、爬山、去露營的人。時間永遠不夠用，膝蓋跟腰也三不五時出來抗議，但再忙還是得擠出時間動一動。</p>
@@ -227,34 +224,14 @@
         </ul>
         <p>就這樣。內容對你有幫助，就是有緣啦！</p>
       </div>
-      <p class="about-more"><a href="/about">看完整介紹與資歷 →</a></p>
-    </div>
+    <p class="about-more"><a class="mz-read" href="/about">看完整介紹與資歷 →</a></p>
   </section>
 </main>
 <footer class="site-footer">
-  <div class="foot-grid">
-    <div>
-      <p class="foot-brand">孔哥物理治療師｜仁士居家物理治療所</p>
-      <p>臨床快二十年的物理治療師，專長骨科徒手治療、術後復健與運動傷害。一人親自評估與陪伴。</p>
-    </div>
-    <div>
-      <p class="foot-h">網站</p>
-      <a href="/">首頁</a>
-      <a href="/about">關於作者</a>
-      <a href="/#feed">專業分享</a>
-      <a href="/privacy">留言與資料說明</a>
-    </div>
-    <div id="line">
-      <p class="foot-h">聯絡</p>
-      <a href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">LINE：@emmsc</a>
-      <a href="https://www.instagram.com/hi_ptkong/" rel="noopener" target="_blank">Instagram：@hi_ptkong</a>
-      <p>服務地區：桃園龜山、林口</p>
-      <p>門診地址與時段，歡迎透過 LINE 洽詢。</p>
-    </div>
-  </div>
-  <div class="foot-bottom">
-    <span>© 2026 孔哥物理治療師</span>
-    <span>本站內容僅供衛教參考，實際診斷與治療仍需由專業醫療人員面對面評估。</span>
+  <div class="mz-foot">
+    <p class="mz-social" id="line"><a href="https://www.instagram.com/hi_ptkong/" rel="noopener" target="_blank">Instagram</a><i class="mz-dot" aria-hidden="true"></i><a href="https://line.me/R/ti/p/@emmsc" rel="noopener" target="_blank">LINE</a></p>
+    <p class="mz-copy">© 2026 孔哥物理治療師 — 本站內容僅供衛教參考，實際診斷與治療仍需由專業醫療人員面對面評估。</p>
+    <a class="mz-top" href="#top" aria-label="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>
   </div>
 </footer>
 <script src="/assets/scripts/index-1-e10977def00d.js"></script>
