@@ -19,7 +19,7 @@ _headers  robots.txt  sitemap.xml  llms.txt
 ```
 
 - `assets/clinic.css`、`assets/clinic.js`：全站頁首、頁尾與首頁版面。首頁已改為這組版面，不再走舊的 `home-base.css` 輪播。
-- 2026-12 起的視覺（參考 Tundra Performance 的風格，只借版面節奏，不用對方程式、照片或文案）：鼠尾草 `#6B8672` 主按鈕、赭色 `#B36F29` 小標與窄帶、紙色 `#FAFCFA` 淺底、`#32323C` 深底；按鈕一律藥丸形。中文標題 Noto Sans TC、英文與數字 Space Grotesk、筆記長文 Noto Serif TC。`/about`、`/notes/*`（以及恢復後的 `/book`）的 `<body>` 加 `t-page` 才套內頁樣式。首頁結構（2026-12-01 起，照最早版 94f5f0c）：深色介紹帶（頭像、`h1` 孔哥物理治療師）→ 文章 `#feed`（全部／心情／專業分享）→ 關於 `#about`（沿用 94f5f0c 的介紹原文）；頁尾聯絡欄 `#line` 是 `/book` 302 的落點。
+- 2026-12 起的視覺是「極簡雜誌風」（版面語言參考 Studio 模板 SimpleMagazine，只借排版節奏，不用對方文字、圖片、圖示或程式）：暖白底 `#FBFBF9`、字 `#111111`、次要字 `#111111a5`、細線 `#11111115`，唯一強調色赭色 `#B36F29`（小字連結用加深的 `#955A1F` 才有 4.5:1）；標題與長文 Noto Serif TC，日期、分類、按鈕 Noto Sans TC（沒加 Merriweather，因為 `/privacy` 列了載入的字型）。版心單欄 624px，精選封面 820px。樣式在 `assets/magazine.css`，載入順序 `clinic.css` → `magazine.css` → `mobile.css`（mobile 一定最後）；`clinic.css` 仍要載入（舊選擇器與 `check-static.py` 依賴的 `.site-header`／`.skip` z-index）。全站 `<body>` 加 `mz`；`/about`、`/notes/*`、`/privacy`（以及恢復後的 `/book`）另加 `t-page`。頁首（標誌、搜尋、LINE 圖示、≡ 選單）與頁尾（`#line` 社群列＋免責聲明＋回到頂端）全站同一份 HTML。首頁結構（2026-12-01 起，照最早版 94f5f0c）：頭像＋`h1` 孔哥物理治療師 → 文章 `#feed`（全部／心情／專業分享，前 6 篇＋「載入更多」）→ 關於 `#about`。首頁第一篇的封面是 `cover-placeholder` 佔位（暖灰漸層＋「封面照片待補」），等孔哥提供照片再換成 `<img>`。頁首搜尋、載入更多、進場淡入寫在 `assets/clinic.js`（非雜湊檔）；閱讀進度條只用 CSS scroll-driven animation。
 - `assets/scripts/`：檔名含內容 SHA-256 前 12 碼，`_headers` 設 immutable。改檔後重算檔名並更新 HTML 引用；`check-static.py` 會對。
 - 文章分享與留言：在 `notes/*.html` 的 `</head>` 前引入 `engage.css`、`engage.js`、`mobile.css`。留言對到 `<link rel="canonical">`。API 是 `functions/api/comments.js`，資料表 `db/schema.sql`。
 - Cloudflare Pages 繫結：`DB`（正式 D1 `slzpt-comments`、預覽 `slzpt-comments-preview`）、`AI`（Workers AI；沒綁定或判斷失敗時，留言只靠規則過濾並公開）。不存原始 IP，只存當日雜湊。
@@ -27,7 +27,7 @@ _headers  robots.txt  sitemap.xml  llms.txt
 - `lib/cms.js` 與 `db/cms.sql` 仍在 repo；`/admin` 與後台 API 已移除。不要自行接回。
 - `_headers`：`script-src` 只允許 `'self'`、`'inline-speculation-rules'` 與 Cloudflare 分析腳本，且不含 `unsafe-inline`、`unsafe-eval`；`script-src-attr` 為 `'none'`。樣式仍保留 `style-src 'unsafe-inline'`。新的可執行程式放外部 JS；JSON-LD 可留在頁內。
 - 線上預約**暫停**（2026-12-01 孔士硯決定：等治療所官網上線後再放回）。`book.html` 已移除，`_redirects` 以 **302** 把 `/book` 轉到 `/#line`，不要改成 301。全站不得有連到 `/book` 的入口，聯絡只留 LINE @emmsc 與 Instagram @hi_ptkong。恢復與開放步驟見 `README.md`「線上預約開關」。其他頁不得出現 `book.slzpt.com`。
-- 品質閘門：`python3 scripts/check-static.py`（`.claude/check.sh` 同一支）。通過時印出 `PASS`，並附頁數與 `booking switch (open|closed)`。
+- 品質閘門：`python3 scripts/check-static.py`（`.claude/check.sh` 同一支）。通過時印出 `PASS`，並附頁數與 `booking switch (open|closed)`。改版面後另跑 `scripts/check-layout.js`（需要 puppeteer-core，見 README「版面檢查」），390px 不得有水平捲動。
 
 `robots.txt` 禁止收錄 `/api/`、`/admin/`、`/lib/`。新文章加進 `index.html` 的 `.grid` 最上方，並寫 `data-cat="note"`（專業分享）或 `data-cat="mood"`（心情）；細項規則在 `assets/scripts/index-1-*.js` 的 `CATS`。
 
